@@ -9,6 +9,7 @@ import 'home_screen.dart';
 import 'public_display_screen.dart';
 import 'reports_screen.dart';
 import 'settings_screen.dart';
+import 'staff_management_screen.dart';
 
 // Phase 7: teenon roles ke bilkul alag dashboards.
 // Receptionist = Token Desk (token dena, queue dekhna, No Show, Re-queue).
@@ -428,6 +429,15 @@ class _AdminHome extends StatelessWidget {
           subtitle: s.manageDoctorsSubtitle,
           color: const Color(0xFF1E293B),
           screen: const DoctorManagementScreen(),
+        ),
+        const SizedBox(height: 14),
+        _bigCard(
+          context,
+          icon: Icons.groups_rounded,
+          title: s.manageStaff,
+          subtitle: s.manageStaffSubtitle,
+          color: const Color(0xFF7C3AED),
+          screen: const StaffManagementScreen(),
         ),
         const SizedBox(height: 14),
         _bigCard(

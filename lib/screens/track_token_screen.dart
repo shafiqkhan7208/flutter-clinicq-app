@@ -2,6 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../app_settings.dart';
 import '../app_strings.dart';
 import '../clinic_helpers.dart';
 
@@ -253,7 +254,8 @@ class _TrackTokenScreenState extends State<TrackTokenScreen> {
                                         const SizedBox(height: 18),
                                       ],
                                       if (status == 'waiting' &&
-                                          position <= 5) ...[
+                                          position <=
+                                              clinicQAlertThreshold.value) ...[
                                         Container(
                                           padding: const EdgeInsets.all(16),
                                           decoration: BoxDecoration(

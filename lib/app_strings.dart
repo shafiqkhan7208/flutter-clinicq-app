@@ -274,6 +274,105 @@ class AppStrings {
   String get waitingToday => urdu ? 'آج انتظار میں' : 'Waiting Today';
   String get completedToday => urdu ? 'آج مکمل' : 'Completed Today';
 
+  // Phase 8: mareez ki purani visits.
+  String get myVisits => urdu ? 'میری ملاقاتیں' : 'My Visits';
+  String get myVisitsSubtitle => urdu
+      ? 'اپنے موبائل نمبر سے پرانے ٹوکن اور ملاقاتیں دیکھیں۔'
+      : 'See your previous tokens and visits using your mobile number.';
+  String get myVisitsHomeSubtitle => urdu
+      ? 'پرانے ٹوکن، ڈاکٹر اور ملاقات کی حالت دیکھیں۔'
+      : 'View previous tokens, doctors and visit status.';
+  String get showMyVisits => urdu ? 'میری ملاقاتیں دکھائیں' : 'Show My Visits';
+  String get enterPhoneForHistory => urdu
+      ? 'وہی موبائل نمبر لکھیں جس سے آپ نے ٹوکن لیا تھا۔'
+      : 'Enter the same mobile number you used to take a token.';
+  String get enterValidPhone => urdu
+      ? 'براہ کرم درست موبائل نمبر لکھیں۔'
+      : 'Please enter a valid mobile number.';
+  String get noVisitsFound => urdu
+      ? 'اس موبائل نمبر پر کوئی ملاقات نہیں ملی۔'
+      : 'No visits were found for this mobile number.';
+  String get totalVisits => urdu ? 'کل ملاقاتیں' : 'Total Visits';
+
+  // Phase 9: Settings aur Modern Grid home.
+  String get appearance => urdu ? 'ظاہری شکل' : 'Appearance';
+  String get homeStyle => urdu ? 'ہوم اسٹائل' : 'Home Style';
+  String get modernGrid => urdu ? 'جدید گرڈ' : 'Modern Grid';
+  String get modernGridSubtitle => urdu
+      ? 'بڑا ٹوکن بٹن اور دو دو کارڈز والا نیا ڈیزائن۔'
+      : 'New design with a big token button and two-column cards.';
+  String get classicList => urdu ? 'کلاسک فہرست' : 'Classic List';
+  String get classicListSubtitle => urdu
+      ? 'پرانا ایک کے نیچے ایک کارڈ والا ڈیزائن۔'
+      : 'The previous one-card-under-another design.';
+  String get themeColor => urdu ? 'رنگ منتخب کریں' : 'Theme Color';
+  String get textSize => urdu ? 'تحریر کا سائز' : 'Text Size';
+  String get smallText => urdu ? 'چھوٹا' : 'Small';
+  String get normalText => urdu ? 'عام' : 'Normal';
+  String get largeText => urdu ? 'بڑا' : 'Large';
+  String get myInformation => urdu ? 'میری معلومات' : 'My Information';
+  String get myInformationSubtitle => urdu
+      ? 'نام اور موبائل نمبر محفوظ کریں تاکہ ٹوکن لیتے وقت خود بھر جائیں۔'
+      : 'Save your name and mobile number so token forms fill automatically.';
+  String get saveInformation =>
+      urdu ? 'معلومات محفوظ کریں' : 'Save Information';
+  String get informationSaved =>
+      urdu ? 'آپ کی معلومات محفوظ ہو گئی ہیں۔' : 'Your information has been saved.';
+  String get clearInformation => urdu ? 'معلومات مٹائیں' : 'Clear Information';
+  String get informationCleared =>
+      urdu ? 'محفوظ معلومات مٹا دی گئی ہیں۔' : 'Saved information has been cleared.';
+  String get turnAlert => urdu ? 'باری کی وارننگ' : 'Turn Alert';
+  String get turnAlertSubtitle => urdu
+      ? 'کتنے نمبر پہلے وارننگ آئے کہ آپ کی باری قریب ہے۔'
+      : 'How many tokens before your turn the warning should appear.';
+  String get tokensBefore => urdu ? 'نمبر پہلے' : 'tokens before';
+  String get aboutClinicQ => urdu ? 'کلینک کیو کے بارے میں' : 'About ClinicQ';
+  String get aboutClinicQSubtitle => urdu
+      ? 'اسمارٹ قطار اور اپائنٹمنٹ سسٹم، ورژن 1.0'
+      : 'Smart Queue & Appointment System, version 1.0';
+  String get doctorsAvailableToday =>
+      urdu ? 'آج دستیاب ڈاکٹرز' : 'Doctors Available';
+  String get patientsWaitingNow =>
+      urdu ? 'ابھی انتظار میں مریض' : 'Patients Waiting';
+  String get whatDoYouNeed => urdu ? 'آپ کو کیا چاہیے؟' : 'What do you need?';
+
+  // Phase 10: phone notifications.
+  String get notifications => urdu ? 'نوٹیفکیشنز' : 'Notifications';
+  String get notificationsSubtitle => urdu
+      ? 'باری قریب آنے اور ڈاکٹر کے بلانے پر فون پر اطلاع ملے گی۔'
+      : 'Get a phone alert when your turn is near and when the doctor calls you.';
+  String get testNotification =>
+      urdu ? 'ٹیسٹ نوٹیفکیشن بھیجیں' : 'Send Test Notification';
+  String get testNotificationBody => urdu
+      ? 'کلینک کیو نوٹیفکیشنز درست کام کر رہی ہیں۔'
+      : 'ClinicQ notifications are working correctly.';
+  String get notificationPermissionNeeded => urdu
+      ? 'نوٹیفکیشن کی اجازت نہیں ملی۔ فون کی سیٹنگز سے اجازت دیں۔'
+      : 'Notification permission was not granted. Allow it in phone settings.';
+
+  // Phase 11: Admin staff control.
+  String get manageStaff => urdu ? 'عملہ سنبھالیں' : 'Manage Staff';
+  String get manageStaffSubtitle => urdu
+      ? 'عملے کا نام، کردار اور ڈاکٹر پروفائل تبدیل کریں۔'
+      : 'Change staff name, role and linked doctor profile.';
+  String get staffMembers => urdu ? 'عملے کے افراد' : 'Staff Members';
+  String get editStaff => urdu ? 'عملہ تبدیل کریں' : 'Edit Staff';
+  String get staffName => urdu ? 'عملے کا نام' : 'Staff Name';
+  String get linkedDoctorProfile =>
+      urdu ? 'منسلک ڈاکٹر پروفائل' : 'Linked Doctor Profile';
+  String get noDoctorProfile => urdu ? 'کوئی پروفائل نہیں' : 'No profile';
+  String get saveChanges => urdu ? 'تبدیلیاں محفوظ کریں' : 'Save Changes';
+  String get staffUpdated =>
+      urdu ? 'عملے کی معلومات تبدیل ہو گئی ہیں۔' : 'Staff information updated.';
+  String get cannotChangeOwnRole => urdu
+      ? 'آپ اپنا ایڈمن کردار تبدیل نہیں کر سکتے۔'
+      : 'You cannot change your own Admin role.';
+  String get noStaffFound =>
+      urdu ? 'کوئی عملہ نہیں ملا۔' : 'No staff members found.';
+  String get newStaffNote => urdu
+      ? 'نیا لاگ ان اکاؤنٹ Firebase میں بنتا ہے۔ یہاں موجود عملے کی معلومات تبدیل ہوتی ہیں۔'
+      : 'New login accounts are created in Firebase. Here you manage existing staff.';
+
   String dayName(String dayKey) {
     switch (dayKey) {
       case 'mon':

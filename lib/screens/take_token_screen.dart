@@ -4,6 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../app_strings.dart';
 import '../clinic_helpers.dart';
+import '../notification_service.dart';
 import 'track_token_screen.dart';
 
 class TakeTokenScreen extends StatefulWidget {
@@ -19,6 +20,21 @@ class _TakeTokenScreenState extends State<TakeTokenScreen> {
   String? _selectedDoctorId;
   Map<String, dynamic>? _selectedDoctor;
   bool _loading = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadSavedInformation();
+  }
+
+  Future<void> _loadSavedInformation() async {
+    final prefs = await SharedPreferences.getInstance();
+    if (!mounted) return;
+    setState(() {
+      _nameController.text = prefs.getString('clinicq_patient_name') ?? '';
+      _phoneController.text = prefs.getString('clinicq_patient_phone') ?? '';
+    });
+  }
 
   @override
   void dispose() {
@@ -67,6 +83,10 @@ class _TakeTokenScreenState extends State<TakeTokenScreen> {
       if (existing.docs.isNotEmpty) {
         final prefs = await SharedPreferences.getInstance();
         await prefs.setString('clinicq_last_token_id', existing.docs.first.id);
+        await prefs.setString('clinicq_patient_phone', phone);
+        await prefs.setString('clinicq_patient_name', name);
+        await ClinicQNotifications.requestPermission();
+        await ClinicQNotifications.watchToken(existing.docs.first.id);
         _message(s.alreadyHaveToken);
         if (!mounted) return;
         Navigator.of(context).pushReplacement(
@@ -125,6 +145,10 @@ class _TakeTokenScreenState extends State<TakeTokenScreen> {
 
       final prefs = await SharedPreferences.getInstance();
       await prefs.setString('clinicq_last_token_id', tokenRef.id);
+      await prefs.setString('clinicq_patient_phone', phone);
+      await prefs.setString('clinicq_patient_name', name);
+      await ClinicQNotifications.requestPermission();
+      await ClinicQNotifications.watchToken(tokenRef.id);
       if (!mounted) return;
       Navigator.of(context).pushReplacement(
         MaterialPageRoute(
