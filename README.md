@@ -11,9 +11,11 @@ queue instead of waiting without knowing their turn.
   track live position, the number now being served, and estimated wait
   time, with a warning when the turn is near. Taking a second token for
   the same doctor with the same mobile number is blocked.
-- **My Visits** — a patient enters their mobile number to see past
-  tokens with doctor, room, date, and status. Emergency visits are
-  shown in red.
+- **My Visits** — a patient sees their own past tokens with doctor,
+  room, date, and status. Emergency visits are shown in red. History
+  belongs to the patient's own phone, not to any entered number.
+- **QR code token** — the patient's token shows a QR code (token ID
+  only, no personal data). Reception scans it to check the patient in.
 - **Phone notifications** — a notification arrives when the patient's
   turn is near and again when the doctor calls their token. The alert
   distance (3, 5, or 10 tokens before) and on/off are set in Settings.
@@ -42,6 +44,11 @@ queue instead of waiting without knowing their turn.
 - **Modern Grid home** — live available-doctor and waiting-patient
   counts, a large Take a Token card, and a grid for the other options.
   Settings also offers a Classic List home, theme colors, and text size.
+- **Security and privacy** — patients get a silent anonymous identity,
+  so a patient can only cancel their own token and cannot create an
+  emergency token; only staff can change the number being served.
+  Patient name and mobile number are stored privately, visible only to
+  that patient and staff, while the queue itself carries token numbers.
 - **English / Urdu** — the whole app switches between English and Urdu
   (RTL) from Settings, and the choice is remembered after restart.
   Default language is English.
@@ -49,9 +56,11 @@ queue instead of waiting without knowing their turn.
 ## Tech
 
 - Flutter (Dart)
-- Firebase Authentication (Email/Password)
+- Firebase Authentication (Email/Password for staff, Anonymous for patients)
 - Cloud Firestore (live queue updates, duplicate-safe token numbering)
 - flutter_local_notifications (turn-near and called alerts)
+- qr_flutter and mobile_scanner (QR token and reception check-in)
+- firebase_messaging (push-token registration)
 - shared_preferences (language, home style, theme, and settings)
 
 ## Project structure
@@ -67,8 +76,8 @@ queue instead of waiting without knowing their turn.
 
 ## Status
 
-Version 1.0, Phase 11 complete and tested on a real device: patient
-tokens with duplicate protection, live queue tracking, emergency
+Version 1.0 complete and tested on a real device: patient tokens with
+duplicate protection, live queue tracking, QR check-in, emergency
 priority, three role-based dashboards, doctor timetables, public
-display, reports, visit history, phone notifications, and staff
-management.
+display, reports, visit history, phone notifications, staff
+management, and security with private patient data.
