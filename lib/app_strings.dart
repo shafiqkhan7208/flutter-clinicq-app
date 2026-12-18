@@ -392,6 +392,16 @@ class AppStrings {
     }
   }
 
+  String get showQrAtDesk => urdu ? 'یہ QR کوڈ استقبالیہ پر دکھائیں' : 'Show this QR code at the reception desk';
+  String get scanQr => urdu ? 'QR اسکین کریں' : 'Scan QR Code';
+  String get scanPatientQr => urdu ? 'مریض کا QR کوڈ اسکین کریں' : 'Scan the patient QR code';
+  String get qrNotFound => urdu ? 'یہ QR کوڈ ClinicQ کا نہیں ہے' : 'This QR code is not a ClinicQ token';
+  String get checkIn => urdu ? 'چیک اِن کریں' : 'Check In';
+  String get checkedIn => urdu ? 'مریض چیک اِن ہو گیا' : 'Patient checked in';
+  String get alreadyCheckedIn => urdu ? 'یہ مریض پہلے سے چیک اِن ہے' : 'This patient is already checked in';
+  String get token => urdu ? 'ٹوکن' : 'Token';
+  String get patient => urdu ? 'مریض' : 'Patient';
+
   String roleName(String role) {
     switch (role) {
       case 'Doctor':

@@ -1,5 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
+import 'package:qr_flutter/qr_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../app_settings.dart';
@@ -224,6 +225,33 @@ class _TrackTokenScreenState extends State<TrackTokenScreen> {
                                               textAlign: TextAlign.center,
                                               style: const TextStyle(
                                                   color: Colors.white),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                      const SizedBox(height: 18),
+                                      Container(
+                                        padding: const EdgeInsets.all(20),
+                                        decoration: BoxDecoration(
+                                          color: Colors.white,
+                                          borderRadius: BorderRadius.circular(24),
+                                          border: Border.all(color: const Color(0xFFE2E8F0)),
+                                        ),
+                                        child: Column(
+                                          children: [
+                                            QrImageView(
+                                              data: 'clinicq:$_tokenId',
+                                              size: 190,
+                                              backgroundColor: Colors.white,
+                                            ),
+                                            const SizedBox(height: 10),
+                                            Text(
+                                              s.showQrAtDesk,
+                                              textAlign: TextAlign.center,
+                                              style: const TextStyle(
+                                                color: Color(0xFF64748B),
+                                                fontWeight: FontWeight.w700,
+                                              ),
                                             ),
                                           ],
                                         ),

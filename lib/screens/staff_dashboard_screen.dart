@@ -7,6 +7,7 @@ import '../clinic_helpers.dart';
 import 'doctor_management_screen.dart';
 import 'home_screen.dart';
 import 'public_display_screen.dart';
+import 'qr_scan_screen.dart';
 import 'reports_screen.dart';
 import 'settings_screen.dart';
 import 'staff_management_screen.dart';
@@ -1149,7 +1150,9 @@ class _QueueSectionState extends State<_QueueSection> {
 
   Widget _issueButtons(String doctorId, Map<String, dynamic> doctor) {
     final s = widget.s;
-    return Row(
+    return Column(
+      children: [
+        Row(
       children: [
         Expanded(
           child: SizedBox(
@@ -1187,6 +1190,27 @@ class _QueueSectionState extends State<_QueueSection> {
                   style: const TextStyle(fontWeight: FontWeight.w900),
                 ),
               ),
+            ),
+          ),
+        ),
+        ],
+        ),
+        const SizedBox(height: 10),
+        SizedBox(
+          width: double.infinity,
+          height: 54,
+          child: OutlinedButton.icon(
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (_) => const QrScanScreen(),
+                ),
+              );
+            },
+            icon: const Icon(Icons.qr_code_scanner_rounded),
+            label: Text(
+              s.scanQr,
+              style: const TextStyle(fontWeight: FontWeight.w900),
             ),
           ),
         ),
