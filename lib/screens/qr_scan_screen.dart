@@ -48,6 +48,17 @@ class _QrScanScreenState extends State<QrScanScreen> {
           .doc(tokenId)
           .get();
       final token = doc.data();
+      if (token != null && token['patientName'] == null) {
+        final privateDoc = await FirebaseFirestore.instance
+            .collection('token_private')
+            .doc(tokenId)
+            .get();
+        final privateData = privateDoc.data();
+        if (privateData != null) {
+          token['patientName'] = privateData['patientName'];
+          token['phone'] = privateData['phone'];
+        }
+      }
       if (!mounted) return;
       if (token == null) {
         await _showMessage(s, s.qrNotFound);

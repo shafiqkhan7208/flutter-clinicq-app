@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -30,6 +31,21 @@ class ClinicQNotifications {
     const settings = InitializationSettings(android: android);
     await _plugin.initialize(settings);
     _initialized = true;
+  }
+
+  /// Phone ka push address (FCM token) le kar save karta hai.
+  /// Bhejne wala server baad mein isi address par notification bhejega.
+  static Future<String> pushToken() async {
+    try {
+      await FirebaseMessaging.instance.requestPermission();
+      final token = await FirebaseMessaging.instance.getToken();
+      if (token == null || token.isEmpty) return '';
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString('clinicq_fcm_token', token);
+      return token;
+    } catch (_) {
+      return '';
+    }
   }
 
   static Future<bool> requestPermission() async {

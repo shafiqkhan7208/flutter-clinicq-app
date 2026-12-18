@@ -157,6 +157,10 @@ class StaffDashboardScreen extends StatelessWidget {
                   child: OutlinedButton.icon(
                     onPressed: () async {
                       await FirebaseAuth.instance.signOut();
+                      // Staff ke baad mareez wali gumnam pehchan wapas.
+                      try {
+                        await FirebaseAuth.instance.signInAnonymously();
+                      } catch (_) {}
                       if (!context.mounted) return;
                       Navigator.of(context).pushAndRemoveUntil(
                         MaterialPageRoute(builder: (_) => const HomeScreen()),
@@ -1111,13 +1115,12 @@ class _QueueSectionState extends State<_QueueSection> {
         transaction.set(patientRef, <String, dynamic>{
           'name': name,
           'phone': phone,
+          'uid': '',
           'createdAt': FieldValue.serverTimestamp(),
         });
         transaction.set(tokenRef, <String, dynamic>{
           'tokenNo': next,
           'patientId': patientRef.id,
-          'patientName': name,
-          'phone': phone,
           'doctorId': doctorId,
           'doctorName': doctor['name'] ?? '',
           'specialization': doctor['specialization'] ?? '',
@@ -1130,6 +1133,15 @@ class _QueueSectionState extends State<_QueueSection> {
           'issuedAt': FieldValue.serverTimestamp(),
           'issuedBy': FirebaseAuth.instance.currentUser?.uid ?? '',
         });
+        transaction.set(
+          db.collection('token_private').doc(tokenRef.id),
+          <String, dynamic>{
+            'patientName': name,
+            'phone': phone,
+            'patientUid': '',
+            'createdAt': FieldValue.serverTimestamp(),
+          },
+        );
         if (emergency) {
           transaction.set(db.collection('emergency_flags').doc(),
               <String, dynamic>{
@@ -1282,7 +1294,24 @@ class _QueueSectionState extends State<_QueueSection> {
         final QueryDocumentSnapshot<Map<String, dynamic>>? current =
             called.isEmpty ? null : called.first;
 
-        return Column(
+        // Naam/number private jagah se aata hai, sirf staff parh sakta hai.
+        return StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
+          stream: FirebaseFirestore.instance
+              .collection('token_private')
+              .snapshots(),
+          builder: (context, privateSnapshot) {
+            final privates = <String, Map<String, dynamic>>{};
+            for (final doc in privateSnapshot.data?.docs ??
+                <QueryDocumentSnapshot<Map<String, dynamic>>>[]) {
+              privates[doc.id] = doc.data();
+            }
+            String privateName(
+                String id, Map<String, dynamic> data) =>
+                '${privates[id]?['patientName'] ?? data['patientName'] ?? ''}';
+            String privatePhone(
+                String id, Map<String, dynamic> data) =>
+                '${privates[id]?['phone'] ?? data['phone'] ?? ''}';
+            return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Row(
@@ -1341,7 +1370,7 @@ class _QueueSectionState extends State<_QueueSection> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            '${current.data()['patientName'] ?? ''}',
+                            privateName(current.id, current.data()),
                             style: const TextStyle(
                               color: Colors.white,
                               fontSize: 19,
@@ -1349,7 +1378,7 @@ class _QueueSectionState extends State<_QueueSection> {
                             ),
                           ),
                           Text(
-                            '${current.data()['phone'] ?? ''}',
+                            privatePhone(current.id, current.data()),
                             style:
                                 const TextStyle(color: Color(0xFFD8F3F1)),
                           ),
@@ -1494,7 +1523,7 @@ class _QueueSectionState extends State<_QueueSection> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  '${data['patientName'] ?? ''}',
+                                  privateName(token.id, data),
                                   style: const TextStyle(
                                     fontSize: 17,
                                     fontWeight: FontWeight.w800,
@@ -1502,8 +1531,8 @@ class _QueueSectionState extends State<_QueueSection> {
                                 ),
                                 Text(
                                   emergency
-                                      ? '${s.emergency} • ${data['phone'] ?? ''}'
-                                      : '${data['phone'] ?? ''}',
+                                      ? '${s.emergency} • ${privatePhone(token.id, data)}'
+                                      : privatePhone(token.id, data),
                                   style: TextStyle(
                                     color: emergency
                                         ? const Color(0xFFDC2626)
@@ -1551,7 +1580,7 @@ class _QueueSectionState extends State<_QueueSection> {
                     children: [
                       Expanded(
                         child: Text(
-                          '${token.data()['tokenNo']} • ${token.data()['patientName'] ?? ''}',
+                          '${token.data()['tokenNo']} • ${privateName(token.id, token.data())}',
                           style: const TextStyle(fontWeight: FontWeight.w800),
                         ),
                       ),
@@ -1566,7 +1595,9 @@ class _QueueSectionState extends State<_QueueSection> {
                 const SizedBox(height: 10),
               ],
             ],
-          ],
+              ],
+            );
+          },
         );
       },
     );

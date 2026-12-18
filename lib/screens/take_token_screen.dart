@@ -1,4 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -61,6 +62,12 @@ class _TakeTokenScreenState extends State<TakeTokenScreen> {
     }
     setState(() => _loading = true);
     try {
+      // Gumnam pehchan pakki karein, token isi ke naam par bane ga.
+      if (FirebaseAuth.instance.currentUser == null) {
+        await FirebaseAuth.instance.signInAnonymously();
+      }
+      final patientUid = FirebaseAuth.instance.currentUser?.uid ?? '';
+      final fcmToken = await ClinicQNotifications.pushToken();
       final db = FirebaseFirestore.instance;
       // Token banane se pehle dobara check: doctor abhi bhi available hai?
       final freshDoctor =
@@ -76,7 +83,7 @@ class _TakeTokenScreenState extends State<TakeTokenScreen> {
           .collection('tokens')
           .where('doctorId', isEqualTo: _selectedDoctorId)
           .where('dateKey', isEqualTo: dateKey)
-          .where('phone', isEqualTo: phone)
+          .where('patientUid', isEqualTo: patientUid)
           .where('status', isEqualTo: 'waiting')
           .limit(1)
           .get();
@@ -123,13 +130,13 @@ class _TakeTokenScreenState extends State<TakeTokenScreen> {
         transaction.set(patientRef, {
           'name': name,
           'phone': phone,
+          'uid': patientUid,
           'createdAt': FieldValue.serverTimestamp(),
         });
         transaction.set(tokenRef, {
           'tokenNo': tokenNo,
           'patientId': patientRef.id,
-          'patientName': name,
-          'phone': phone,
+          'patientUid': patientUid,
           'doctorId': _selectedDoctorId,
           'doctorName': doctor['name'] ?? '',
           'specialization': doctor['specialization'] ?? '',
@@ -141,6 +148,17 @@ class _TakeTokenScreenState extends State<TakeTokenScreen> {
           'source': 'remote',
           'issuedAt': FieldValue.serverTimestamp(),
         });
+        // Naam aur number private jagah, queue mein sirf token number.
+        transaction.set(
+          db.collection('token_private').doc(tokenRef.id),
+          {
+            'patientName': name,
+            'phone': phone,
+            'patientUid': patientUid,
+            'fcmToken': fcmToken,
+            'createdAt': FieldValue.serverTimestamp(),
+          },
+        );
       });
 
       final prefs = await SharedPreferences.getInstance();

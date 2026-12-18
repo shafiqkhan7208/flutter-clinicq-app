@@ -1,3 +1,4 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -16,10 +17,22 @@ Future<void> main() async {
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
   );
+  // Phase 13 security: mareez ko chup chaap gumnam pehchan milti hai,
+  // taaki har token ka malik system ko maloom ho. Staff login isay
+  // apne asal account se badal deta hai.
+  try {
+    if (FirebaseAuth.instance.currentUser == null) {
+      await FirebaseAuth.instance.signInAnonymously();
+    }
+  } catch (_) {
+    // Internet na ho to app phir bhi khulegi; token lete waqt dobara
+    // koshish hogi.
+  }
   final prefs = await SharedPreferences.getInstance();
   clinicQUrdu.value = prefs.getBool('clinicq_urdu') ?? false;
   await loadClinicQSettings();
   await ClinicQNotifications.initialize();
+  await ClinicQNotifications.pushToken();
   await ClinicQNotifications.watchSavedToken();
   runApp(const ClinicQApp());
 }
