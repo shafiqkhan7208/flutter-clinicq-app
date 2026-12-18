@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "481372160005",
+    "project_id": "clinicq-app-ad970",
+    "storage_bucket": "clinicq-app-ad970.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:481372160005:android:63d8bf57ebbfb20ea55c6c",
+        "android_client_info": {
+          "package_name": "com.example.clinic_q"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCpmB94hefNYNJhC86ITq1LZjPe1bQSYJ4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
